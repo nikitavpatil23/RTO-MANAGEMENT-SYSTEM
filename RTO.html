@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTO Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f3ef;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #a8dadc;
+            padding: 20px;
+            text-align: center;
+            color: #1d3557;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        nav {
+            background-color: #f1faee;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #457b9d;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .info-section img,
+        .container img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .info-section {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-box {
+            background-color: #e0f7fa;
+            border-radius: 12px;
+            padding: 20px;
+            color: #007a9e;
+            box-shadow: 0 0 10px rgba(0, 122, 158, 0.2);
+        }
+
+        footer {
+            background-color: #a8dadc;
+            text-align: center;
+            padding: 15px;
+            color: #1d3557;
+        }
+
+        .interactive-form {
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .interactive-form label,
+        .interactive-form input,
+        .interactive-form select,
+        .interactive-form textarea,
+        .interactive-form button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .interactive-form input,
+        .interactive-form select,
+        .interactive-form textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .interactive-form button {
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .interactive-form button:hover {
+            background-color: #1d3557;
+        }
+
+        .form-section {
+            margin-top: 20px;
+        }
+
+        .dashboard {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 40px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>RTO Management System</h1>
+        <p>Smart, Efficient and User-Friendly Portal for All Your Transport Needs</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#form">Apply</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="container" id="about">
+        <div class="info-section">
+            <h2>About RTO System</h2>
+            <p>The Regional Transport Office (RTO) Management System is a government initiative aimed at digitalizing all vehicular and licensing processes. This includes issuing driving licenses, vehicle registration, fitness certificates, pollution certificates, and collecting road tax.</p>
+            <p>The system also helps authorities manage and monitor vehicle-related data, ensure compliance with road safety regulations, and reduce paperwork and processing delays through automation and digital documentation.</p>
+        </div>
+        <div>
+            <img src="https://th.bing.com/th/id/R.21fb79f3428a2ee11ddd3a2c8ca4f69a?rik=MasxWNmacHjf7A&riu=http%3a%2f%2fc8.alamy.com%2fcomp%2fEFK8J9%2fheavy-traffic-on-the-ring-road-in-south-extension-delhi-india-EFK8J9.jpg&ehk=20IgxIW4obJjOO18gZm37FfCCF8Gykj6Dk8j7EzMCbk%3d&risl=&pid=ImgRaw&r=0" alt="documents" />
+    </div>
+    </section>
+
+    <section class="container" id="services">
+        <div class="service-box">
+            <h2>Services Offered</h2>
+            <ul>
+                <li>Driving License Issuance & Renewal</li>
+                <li>Vehicle Registration & Transfer</li>
+                <li>Fitness Certificate Issuance</li>
+                <li>Pollution Control Certificates</li>
+                <li>Permit Management for Commercial Vehicles</li>
+                <li>Online Appointment Booking</li>
+                <li>Vehicle Tax Payment and Receipts</li>
+            </ul>
+        </div>
+        <div>
+             <img src="https://fossbytes.com/wp-content/uploads/2020/12/Best-Cars-In-India.jpg" alt="Documents"/>
+
+        </div>
+    </section>
+
+    <section class="container form-section" id="form">
+        <div class="interactive-form">
+            <h2>Applications</h2>
+            <form onsubmit="handleSubmit(event)">
+                <label for="service">Select Service</label>
+                <select id="service" required>
+                    <option value="license">Driving License</option>
+                    <option value="registration">Vehicle Registration</option>
+                    <option value="fitness">Fitness Certificate</option>
+                    <option value="pollution">Pollution Certificate</option>
+                    <option value="permit">Commercial Vehicle Permit</option>
+                    <option value="appointment">Appointment Booking</option>
+                    <option value="tax">Vehicle Tax Payment</option>
+                </select>
+
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" required />
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required />
+
+                <label for="details">Additional Details</label>
+                <input type="text" id="details" />
+
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+        <div class="interactive-form" id="reviews">
+            <h2>User Review</h2>
+            <form onsubmit="handleReview(event)">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" required />
+
+                <label for="rating">Rating (1 to 5)</label>
+                <input type="number" id="rating" min="1" max="5" required />
+
+                <label for="comment">Comment</label>
+                <textarea id="comment" rows="3"></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+        <h2>Dashboard</h2>
+        <div id="applicationList">
+            <h3>Submitted Applications</h3>
+            <ul id="applications"></ul>
+        </div>
+        <div id="reviewList">
+            <h3>User Reviews</h3>
+            <ul id="reviewsList"></ul>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Contact Us: support@rtosystem.in | 1800-123-4567</p>
+        <p>&copy; 2025 RTO Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullname').value;
+            const service = document.getElementById('service').value;
+            const email = document.getElementById('email').value;
+            const details = document.getElementById('details').value;
+
+            const data = { name, service, email, details };
+            const stored = JSON.parse(localStorage.getItem('applications')) || [];
+            stored.push(data);
+            localStorage.setItem('applications', JSON.stringify(stored));
+
+            alert(`Thank you, ${name}. Your application for ${service} has been submitted!`);
+            displayData();
+        }
+
+        function handleReview(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const rating = document.getElementById('rating').value;
+            const comment = document.getElementById('comment').value;
+
+            const review = { username, rating, comment };
+            const stored = JSON.parse(localStorage.getItem('reviews')) || [];
+            stored.push(review);
+            localStorage.setItem('reviews', JSON.stringify(stored));
+
+            alert(`Thanks ${username}, for rating us ${rating} stars!`);
+            displayData();
+        }
+
+        function displayData() {
+            const applications = JSON.parse(localStorage.getItem('applications')) || [];
+            const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+            const appList = document.getElementById('applications');
+            const revList = document.getElementById('reviewsList');
+
+            appList.innerHTML = '';
+            revList.innerHTML = '';
+
+            applications.forEach(app => {
+                const li = document.createElement('li');
+                li.textContent = `${app.name} applied for ${app.service}`;
+                appList.appendChild(li);
+            });
+
+            reviews.forEach(rev => {
+                const li = document.createElement('li');
+                li.textContent = `${rev.username} (${rev.rating}/5): ${rev.comment}`;
+                revList.appendChild(li);
+            });
+        }
+
+        window.onload = displayData;
+    </script>
+</body>
+
+</html>
